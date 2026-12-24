@@ -6,7 +6,7 @@ export async function GET() {
   if (unauth) return unauth;
 
   const { rows } = await sql`
-    SELECT id, title, tags, description, period, sort_order
+    SELECT id, title, company, tags, description, period, sort_order
     FROM experiences
     ORDER BY sort_order ASC, id ASC
   `;
@@ -27,9 +27,9 @@ export async function POST(request) {
   const nextOrder = Number(maxRows[0].max_order) + 1;
 
   const { rows } = await sql`
-    INSERT INTO experiences (title, tags, description, period, sort_order)
-    VALUES (${body.title}, ${body.tags}, ${body.description}, ${body.period || null}, ${nextOrder})
-    RETURNING id, title, tags, description, period, sort_order
+    INSERT INTO experiences (title, company, tags, description, period, sort_order)
+    VALUES (${body.title}, ${body.company || null}, ${body.tags}, ${body.description}, ${body.period || null}, ${nextOrder})
+    RETURNING id, title, company, tags, description, period, sort_order
   `;
   return Response.json(rows[0]);
 }
@@ -43,5 +43,7 @@ function validate(body) {
     return "tags must be strings";
   if (body.period != null && typeof body.period !== "string")
     return "period must be a string";
+  if (body.company != null && typeof body.company !== "string")
+    return "company must be a string";
   return null;
 }

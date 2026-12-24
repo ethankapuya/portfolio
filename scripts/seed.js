@@ -66,6 +66,7 @@ async function seed() {
     CREATE TABLE IF NOT EXISTS experiences (
       id SERIAL PRIMARY KEY,
       title VARCHAR(255) NOT NULL,
+      company VARCHAR(255),
       tags TEXT[] NOT NULL DEFAULT '{}',
       description TEXT NOT NULL,
       period VARCHAR(100),
@@ -74,6 +75,8 @@ async function seed() {
       updated_at TIMESTAMPTZ DEFAULT NOW()
     )
   `;
+
+  await sql`ALTER TABLE experiences ADD COLUMN IF NOT EXISTS company VARCHAR(255)`;
 
   console.log("Created experiences table");
 

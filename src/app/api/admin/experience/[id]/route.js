@@ -7,7 +7,7 @@ export async function PUT(request, { params }) {
 
   const { id } = await params;
   const body = await request.json();
-  const { title, tags, description, period, sort_order } = body;
+  const { title, company, tags, description, period, sort_order } = body;
 
   if (tags != null && !Array.isArray(tags)) {
     return Response.json({ error: "tags must be an array" }, { status: 400 });
@@ -16,13 +16,14 @@ export async function PUT(request, { params }) {
   const { rows } = await sql`
     UPDATE experiences SET
       title = COALESCE(${title ?? null}, title),
+      company = COALESCE(${company || null}, company),
       tags = COALESCE(${tags ?? null}, tags),
       description = COALESCE(${description ?? null}, description),
       period = COALESCE(${period || null}, period),
       sort_order = COALESCE(${sort_order ?? null}, sort_order),
       updated_at = NOW()
     WHERE id = ${id}
-    RETURNING id, title, tags, description, period, sort_order
+    RETURNING id, title, company, tags, description, period, sort_order
   `;
 
   if (rows.length === 0) {

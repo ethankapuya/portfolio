@@ -945,7 +945,10 @@ function ExperienceListView({ onAdd, onEdit, onReorder }) {
           <tbody>
             {items.map((e) => (
               <tr key={e.id}>
-                <td>{e.title}</td>
+                <td>
+                  {e.title}
+                  {e.company && <div className="admin-subtext">{e.company}</div>}
+                </td>
                 <td>{e.period || "—"}</td>
                 <td className="admin-subtext">{(e.tags || []).join(", ")}</td>
                 <td>
@@ -973,7 +976,7 @@ function ExperienceListView({ onAdd, onEdit, onReorder }) {
 function ExperienceFormView({ initial, onBack, onSaved }) {
   const isEdit = !!initial;
   const [form, setForm] = useState(
-    initial || { title: "", tags: [], description: "", period: "" }
+    initial || { title: "", company: "", tags: [], description: "", period: "" }
   );
   const [tagInput, setTagInput] = useState("");
   const [saving, setSaving] = useState(false);
@@ -1028,7 +1031,17 @@ function ExperienceFormView({ initial, onBack, onSaved }) {
             type="text"
             value={form.title}
             onChange={(e) => setForm({ ...form, title: e.target.value })}
-            placeholder="SWE Internship @ Bearing AI"
+            placeholder="SWE Internship"
+          />
+        </label>
+
+        <label>
+          Company
+          <input
+            type="text"
+            value={form.company || ""}
+            onChange={(e) => setForm({ ...form, company: e.target.value })}
+            placeholder="Bearing AI"
           />
         </label>
 
