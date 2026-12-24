@@ -2,6 +2,7 @@ import { sql } from "@/lib/db";
 import { requireAdmin } from "@/lib/auth";
 
 function parseGithubUrl(url) {
+  if (!url) return null;
   const match = url.match(/github\.com\/([^/]+)\/([^/]+)/);
   if (!match) return null;
   return { owner: match[1], repo: match[2].replace(/\.git$/, "") };
@@ -19,7 +20,7 @@ export async function POST(request) {
     const result = await sql`SELECT id, title, github_url, last_commit_sha FROM projects WHERE id = ${projectId}`;
     projects = result.rows;
   } else {
-    const result = await sql`SELECT id, title, github_url, last_commit_sha FROM projects ORDER BY sort_order ASC`;
+    const result = await sql`SELECT id, title, github_url, last_commit_sha FROM projects WHERE github_url IS NOT NULL ORDER BY sort_order ASC`;
     projects = result.rows;
   }
 

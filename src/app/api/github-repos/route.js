@@ -31,6 +31,7 @@ export async function GET() {
   // Build a map of github_url -> db project
   const dbMap = {};
   for (const p of dbProjects) {
+    if (!p.github_url) continue; // repo-less projects aren't GitHub-tracked
     dbMap[p.github_url.toLowerCase()] = p;
   }
 
