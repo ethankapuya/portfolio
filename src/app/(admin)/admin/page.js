@@ -1176,86 +1176,6 @@ function ExperienceReorderView({ onBack }) {
   );
 }
 
-// ─── Contact View ───────────────────────────────────────────
-function ContactView() {
-  const [form, setForm] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState("");
-  const [savedAt, setSavedAt] = useState(null);
-
-  useEffect(() => {
-    fetch("/api/admin/contact")
-      .then((res) => res.json())
-      .then((data) => {
-        setForm(data);
-        setLoading(false);
-      });
-  }, []);
-
-  async function handleSave() {
-    setSaving(true);
-    setError("");
-    try {
-      const res = await fetch("/api/admin/contact", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        throw new Error(body.error || "Save failed");
-      }
-      setSavedAt(new Date());
-    } catch (err) {
-      setError(err.message);
-    }
-    setSaving(false);
-  }
-
-  if (loading || !form) {
-    return (
-      <div className="admin-section">
-        <p>Loading...</p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="admin-section">
-      <h1>Contact</h1>
-      <p className="admin-subtext">
-        Edit the body text shown on the Contact page. The "Contact Me" heading
-        is fixed.
-      </p>
-
-      <div className="admin-form">
-        <label>
-          Body
-          <textarea
-            rows={4}
-            value={form.body ?? ""}
-            onChange={(e) => setForm({ ...form, body: e.target.value })}
-          />
-        </label>
-
-        {error && <p className="admin-error">{error}</p>}
-
-        <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
-          <button className="admin-btn" onClick={handleSave} disabled={saving}>
-            {saving ? "Saving..." : "Save"}
-          </button>
-          {savedAt && (
-            <span className="admin-subtext">
-              Saved {savedAt.toLocaleTimeString()}
-            </span>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 // ─── Reorder Projects View ──────────────────────────────────
 function ReorderView({ onBack }) {
   const [items, setItems] = useState([]);
@@ -1354,7 +1274,6 @@ function AdminSidebar({ section, onNavigate }) {
     { key: "about", label: "About" },
     { key: "experience", label: "Experience" },
     { key: "resume", label: "Resume" },
-    { key: "contact", label: "Contact" },
   ];
   return (
     <nav className="admin-sidebar">
@@ -1377,7 +1296,7 @@ function AdminSidebar({ section, onNavigate }) {
 // ─── Main Admin Page ────────────────────────────────────────
 export default function AdminPage() {
   const [view, setView] = useState("login");
-  // Views: login | dashboard | add | edit | reorder | logs | resume | about | contact
+  // Views: login | dashboard | add | edit | reorder | logs | resume | about
   // Experience views: exp_list | exp_add | exp_edit | exp_reorder
   const [editExperience, setEditExperience] = useState(null);
   const [editProject, setEditProject] = useState(null);
@@ -1402,8 +1321,6 @@ export default function AdminPage() {
     ? "resume"
     : view === "about"
     ? "about"
-    : view === "contact"
-    ? "contact"
     : view.startsWith("exp_")
     ? "experience"
     : "projects";
@@ -1411,7 +1328,6 @@ export default function AdminPage() {
   function handleNavigate(next) {
     if (next === "resume") setView("resume");
     else if (next === "about") setView("about");
-    else if (next === "contact") setView("contact");
     else if (next === "experience") setView("exp_list");
     else setView("dashboard");
   }
@@ -1441,8 +1357,6 @@ export default function AdminPage() {
     content = <ResumeView />;
   } else if (view === "about") {
     content = <AboutView />;
-  } else if (view === "contact") {
-    content = <ContactView />;
   } else if (view === "exp_list") {
     content = (
       <ExperienceListView

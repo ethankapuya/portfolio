@@ -320,8 +320,7 @@ html, body {
     background: white;
 }
 
-.about-text,
-.contact-text {
+.about-text {
     white-space: pre-wrap;
 }
 

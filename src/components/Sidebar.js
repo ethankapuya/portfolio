@@ -11,7 +11,6 @@ export default function Sidebar() {
         { label: "Experience", href: "/experience" },
         { label: "Projects", href: "/projects" },
         { label: "Resume", href: "/resume" },
-        { label: "Contact Me", href: "/contact" },
     ];
 
     return (
