@@ -3,7 +3,45 @@ html, body {
     padding: 0;
     height: 100%;
     font-family: monaco, monospace;
-    background-color: #ffffff; /* navy for unused space */
+}
+
+/* Page colour outside the column. Only on <html>: a body background would
+   paint over the (z-index: -1) overscroll backdrop. */
+html {
+    background-color: #ffffff;
+}
+
+/* ─── Overscroll backdrop ───────────────────────────────────
+   Sits behind the page, fixed to the viewport. Fixed elements don't move
+   during macOS rubber-band scrolling, so this shows through the gap.
+   Geometry mirrors .layout / .content-wrapper / .sidebar / .main.
+   Only the bottom half is filled, so overscroll at the top still shows
+   the plain white page background. */
+.overscroll-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.overscroll-backdrop-column {
+    position: absolute;
+    top: 50%;                       /* bottom half of the viewport only */
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: #eeeeee;      /* = .layout */
+}
+
+.overscroll-backdrop-main {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(40px + 130px);       /* content-wrapper margin + sidebar */
+    right: 40px;                    /* content-wrapper margin */
+    background-color: #dddddd;      /* = .main */
 }
 
 /* The main layout container */
